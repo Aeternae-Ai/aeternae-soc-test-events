@@ -6,7 +6,7 @@ app they are the lookup `aeth_tests`.
 | | |
 |---|---|
 | **The complete app**, test events included: its source, the build pipeline, the documentation, the issues | [Aeternae-Ai/aeternae-soc](https://github.com/Aeternae-Ai/aeternae-soc) |
-| **The app without the test events**, as it goes to Splunkbase | [Aeternae-Ai/aeternae-soc-without-tests](https://github.com/Aeternae-Ai/aeternae-soc-without-tests) |
+| **The app as it goes to Splunkbase** (without detections and test events), **and the detections** to unpack over it | [Aeternae-Ai/aeternae-soc-without-tests](https://github.com/Aeternae-Ai/aeternae-soc-without-tests) |
 | **Questions and company** | [Discord](https://discord.gg/V7rcbYpMHk) |
 
 ## Why they are here
@@ -15,7 +15,8 @@ Every detection of our own comes with test events: command lines of real attacks
 find, and harmless ones that look alike and that it must leave alone. Reverse shells, loaders, downloaders, a miner: a detection
 can only be tested with what it is meant to catch. Virus scanners take attack command lines for the attack itself, also when they are
 only text, and Splunkbase's upload check turned 0.11.0 away with "Malware detected in the uploaded package". So we had to take the
-test events out of the package that goes to Splunkbase, and this is where they live now.
+test events out of the package that goes to Splunkbase, and this is where they live now. The detections themselves had to come out
+as well; they are in the other repository, with the steps to put them in.
 
 **Your virus scanner may object to this download.** What is in it is a table of text for Splunk to search. Nothing in it is a
 program. A test that you run in Splunk makes its events up in memory and searches them; it starts nothing on any machine.
@@ -28,34 +29,37 @@ does that.
 
 ## Download and check
 
-[`dist/aeternae-soc-community-0.11.0-tests.tar.gz`](https://github.com/Aeternae-Ai/aeternae-soc-test-events/raw/main/dist/aeternae-soc-community-0.11.0-tests.tar.gz)
+[`dist/aeternae-soc-community-0.11.0-build182-tests.tar.gz`](https://github.com/Aeternae-Ai/aeternae-soc-test-events/raw/main/dist/aeternae-soc-community-0.11.0-build182-tests.tar.gz)
 
 | File | SHA-256 |
 |---|---|
-| `aeternae-soc-community-0.11.0-tests.tar.gz`, this one | `6137fec1b379b392aa0d5d3e6466994b734bb948f74fb9728ba9b90d0cd5d04b` |
-| `aeternae-soc-community-0.11.0-without-tests.tar.gz`, the app without them | `ed128793cf94abaf3538a372762533b040dfb98fc134b07c5f935f6d23e70dbd` |
-| `aeternae-soc-community-0.11.0.tgz`, the complete app | `c2884112a8ac93eded45d2d643269ff9233a04f343d0c98410cdb4860e08b3f4` |
-| `aeternae_threat_hunting/lookups/aeth_tests.csv`, the file itself | `935fd03a5a4c50aca1ead2b0b46792546e731e645acfdfb774c24ea592763811` |
+| `aeternae-soc-community-0.11.0-build182-tests.tar.gz`, this one | `ffe97bc6a670de6fb72c97e95fd81c6a5775359e8b327f812c7ca182dfa2bb68` |
+| `aeternae-soc-community-0.11.0-build182-without-detections.tar.gz`, the app for Splunkbase | `53b6590f1b8468119f4e43e2feaf71461e5226e815155c92e3f404ef780e8440` |
+| `aeternae-soc-community-0.11.0-build182-detections.tar.gz`, the detections | `2c2aa36a68a7f92bfde583f283ba13bd704996698e900d10fa9826d049df3382` |
+| `aeternae-soc-community-0.11.0-build182-without-tests.tar.gz`, the app with detections, without test events | `41d0b1ad3294ce2cfaf1a582a422df2f5fd6cc52e34d7f624475e10eb58c3923` |
+| `aeternae-soc-community-0.11.0-build182.tgz`, the complete app | `76528ca3cf1c24aa13f190fc05d8411bfaa0c6ce8f7b8a648b6cb32231fc0589` |
+| `aeternae_threat_hunting/lookups/aeth_tests.csv`, the file itself (the same since build 180) | `935fd03a5a4c50aca1ead2b0b46792546e731e645acfdfb774c24ea592763811` |
 
-The first three lines are in `dist/SHA256SUMS.txt`: `sha256sum -c SHA256SUMS.txt --ignore-missing` in `dist/` on Linux,
-`Get-FileHash aeternae-soc-community-0.11.0-tests.tar.gz` in PowerShell. The last one is in `FILES.sha256`.
+The first five lines are in `dist/SHA256SUMS.txt`: `sha256sum -c SHA256SUMS.txt --ignore-missing` in `dist/` on Linux,
+`Get-FileHash aeternae-soc-community-0.11.0-build182-tests.tar.gz` in PowerShell. The last one is in `FILES.sha256`.
 
 ## Putting them into the app
 
-Unpack the file over the installed app, as the user Splunk runs as:
+Put the detections in first if your app came without them (the other repository says how). Then unpack this file over the
+installed app, as the user Splunk runs as:
 
-    tar -xzf aeternae-soc-community-0.11.0-tests.tar.gz -C "$SPLUNK_HOME/etc/apps"
+    tar -xzf aeternae-soc-community-0.11.0-build182-tests.tar.gz -C "$SPLUNK_HOME/etc/apps"
 
 On Windows the same in PowerShell, with the folder of your Splunk, for example `-C "C:\Program Files\Splunk\etc\apps"`. It writes
 three files into `aeternae_threat_hunting`: `lookups/aeth_tests.csv`, and `LICENSE` and `LICENSING.md`, which are there already and
-do not change. Or copy `aeternae_threat_hunting/lookups/aeth_tests.csv` from this repository over the one in the app. After that the
-app without the test events is the complete app, byte for byte.
+do not change. Or copy `aeternae_threat_hunting/lookups/aeth_tests.csv` from this repository over the one in the app. After that,
+and with the detections in, the app is the complete app, byte for byte.
 
 To see that they arrived, in the app's search:
 
     | inputlookup aeth_tests | stats count
 
-It answers 446. An upgrade from the package without the test events brings the empty lookup again; unpack them again after it.
+It answers 446. An upgrade of the app from Splunkbase brings the empty lookup again; unpack them again after it.
 
 ## What is in the file
 
@@ -90,10 +94,11 @@ Out of the complete package, by the build pipeline of the main repository, and b
 
     git clone https://github.com/Aeternae-Ai/aeternae-soc
     cd aeternae-soc/pipeline
-    python3 -m aeth_pipeline split /path/to/aeternae-soc-community-0.11.0.tgz
+    python3 -m aeth_pipeline package
+    python3 -m aeth_pipeline split
 
-It writes `aeternae-soc-community-0.11.0-without-tests.tar.gz` and `aeternae-soc-community-0.11.0-tests.tar.gz` beside the package
-and prints the three checksums. The same package gives the same two files, byte for byte, so you can check ours.
+`split` writes four files beside the package (`-without-tests`, `-tests`, `-without-detections`, `-detections`) and prints
+their checksums. The same package gives the same files, byte for byte.
 
 ## Help, faults and fixes
 

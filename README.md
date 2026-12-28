@@ -29,26 +29,26 @@ does that.
 
 ## Download and check
 
-[`dist/aeternae-soc-community-0.11.0-build183-tests.tar.gz`](https://github.com/Aeternae-Ai/aeternae-soc-test-events/raw/main/dist/aeternae-soc-community-0.11.0-build183-tests.tar.gz)
+[`dist/aeternae-soc-community-0.11.0-build184-tests.tar.gz`](https://github.com/Aeternae-Ai/aeternae-soc-test-events/raw/main/dist/aeternae-soc-community-0.11.0-build184-tests.tar.gz)
 
 | File | SHA-256 |
 |---|---|
-| `aeternae-soc-community-0.11.0-build183-tests.tar.gz`, this one | `df274f8cef5b8a80876902e6af62ff0975ca54bd4692edf1e247b9e068f220c7` |
-| `aeternae-soc-community-0.11.0-build183-without-detections.tar.gz`, the app for Splunkbase | `9134345ac7ee89433f8e59dbcc75325d4b2019c7bc9749a7887cd8164bee4ef1` |
-| `aeternae-soc-community-0.11.0-build183-detections.tar.gz`, the detections | `7aee986cdf050efc2d08ddefff47e0df846a63a2e71485928ab3b6fb7d284548` |
-| `aeternae-soc-community-0.11.0-build183-without-tests.tar.gz`, the app with detections, without test events | `fbbbb3795c8c415a6a29d429158821b2fe1ca4ed699ac0ae4f81b0bd18b1678e` |
-| `aeternae-soc-community-0.11.0-build183.tgz`, the complete app | `1e06fba8b163d4c531f88b74d33981a0ef48dd245a53c7ebe8cb54e5ac60112b` |
+| `aeternae-soc-community-0.11.0-build184-tests.tar.gz`, this one | `504997dbb18880ae2c275ab21510b1e15ea1bda6f310e76b4175f29818bc6191` |
+| `aeternae-soc-community-0.11.0-build184-without-detections.tar.gz`, the app for Splunkbase | `fe34613d2b0d9e17c4fc7d17900bbb3b11a3ae14d9c331bdde5559f7c8d4e094` |
+| `aeternae-soc-community-0.11.0-build184-detections.tar.gz`, the detections | `08ba86a7f89e9b6f67586441db9eae159b2903e6492423dc81e95fd16ed39846` |
+| `aeternae-soc-community-0.11.0-build184-without-tests.tar.gz`, the app with detections, without test events | `4f14cf1a722fcb6767b445a25526f4960d6fc0e4735267bc440a975c4b37263d` |
+| `aeternae-soc-community-0.11.0-build184.tgz`, the complete app | `8fd5776c7a0ddedab527764bb02c568133ac9af43ed31025645e48f3e80b6ffc` |
 | `aeternae_threat_hunting/lookups/aeth_tests.csv`, the file itself (the same since build 180) | `935fd03a5a4c50aca1ead2b0b46792546e731e645acfdfb774c24ea592763811` |
 
 The first five lines are in `dist/SHA256SUMS.txt`: `sha256sum -c SHA256SUMS.txt --ignore-missing` in `dist/` on Linux,
-`Get-FileHash aeternae-soc-community-0.11.0-build183-tests.tar.gz` in PowerShell. The last one is in `FILES.sha256`.
+`Get-FileHash aeternae-soc-community-0.11.0-build184-tests.tar.gz` in PowerShell. The last one is in `FILES.sha256`.
 
 ## Putting them into the app
 
 Put the detections in first if your app came without them (the other repository says how). Then unpack this file over the
 installed app, as the user Splunk runs as:
 
-    tar -xzf aeternae-soc-community-0.11.0-build183-tests.tar.gz -C "$SPLUNK_HOME/etc/apps"
+    tar -xzf aeternae-soc-community-0.11.0-build184-tests.tar.gz -C "$SPLUNK_HOME/etc/apps"
 
 On Windows the same in PowerShell, with the folder of your Splunk, for example `-C "C:\Program Files\Splunk\etc\apps"`. It writes
 three files into `aeternae_threat_hunting`: `lookups/aeth_tests.csv`, and `LICENSE` and `LICENSING.md`, which are there already and
